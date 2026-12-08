@@ -7,25 +7,6 @@ if (menuToggle) {
     });
 }
 
-// ===== VISITOR COUNTER (localStorage) =====
-function updateVisitorCounter() {
-    const countEl = document.getElementById('visitorCount');
-    const todayEl = document.getElementById('todayCount');
-    if (!countEl) return;
-
-    // Total visits
-    let total = parseInt(localStorage.getItem('totalVisits') || '0', 10) + 1;
-    localStorage.setItem('totalVisits', total);
-    countEl.textContent = total;
-
-    // Today's visits
-    const todayKey = 'visits_' + new Date().toISOString().slice(0, 10);
-    let today = parseInt(localStorage.getItem(todayKey) || '0', 10) + 1;
-    localStorage.setItem(todayKey, today);
-    if (todayEl) todayEl.textContent = today;
-}
-updateVisitorCounter();
-
 // ===== GLOBAL SEARCH FUNCTION =====
 // Ito ang "database" natin sa JavaScript
 const searchData = [
